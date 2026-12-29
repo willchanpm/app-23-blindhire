@@ -83,7 +83,7 @@ ${text}`;
 
   const openai = getOpenAI();
   const response = await openai.chat.completions.create({
-    model: "gpt-4",
+    model: process.env.OPENAI_MODEL || "gpt-5.4-mini",
     messages: [
       {
         role: "system",
@@ -94,9 +94,10 @@ ${text}`;
         content: prompt
       }
     ],
-    temperature: 0.3,
-    max_tokens: 2000
+    max_completion_tokens: 2000
   });
 
-  return response.choices[0].message.content || text;
+  const result = response.choices[0].message.content?.trim();
+  if (!result) throw new Error('Empty anonymization response');
+  return result;
 } 
