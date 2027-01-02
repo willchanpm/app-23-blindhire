@@ -1,1 +1,158 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+.blindNav,
+.blind {
+  font-family: Arial, sans-serif;
+  background: white;
+  color: #15151b;
+}
+.blindNav {
+  padding: 10px 6%;
+  border-bottom: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.blindNav > a {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+}
+.blindNav > a:before {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 19px;
+  border-block: 8px solid;
+  margin-right: 8px;
+}
+.blindNav div {
+  display: flex;
+  gap: clamp(10px, 3vw, 34px);
+  flex-wrap: wrap;
+}
+.blindNav div a {
+  padding: 14px 0;
+  font-size: clamp(12px, 2vw, 16px);
+}
+.blindNav a:hover,
+.blindNav [aria-current] {
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+.blind {
+  max-width: 1060px;
+  margin: auto;
+  padding: 32px 5%;
+}
+.sample {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.sample b {
+  background: #ffde54;
+  padding: 4px 8px;
+  margin-right: 5px;
+}
+.blind h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  margin: 22px 0;
+}
+.blind form,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+.blind legend,
+.blind h2 {
+  width: 100%;
+  border-block: 2px solid;
+  padding: 12px 0;
+  font: bold 16px monospace;
+  margin-bottom: 12px;
+}
+.blind fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10px;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+}
+.blind fieldset label:hover,
+.blind button:hover:enabled {
+  background: #ffe485;
+  color: #111;
+}
+.blind input {
+  accent-color: #111;
+  width: 18px;
+  height: 18px;
+}
+.blind label:has(:checked) {
+  font-weight: bold;
+  background: #fff2bc;
+}
+.drop {
+  position: relative;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 2px dashed #999;
+  min-height: 180px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  background: #f6f6f4;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:focus-within,
+.drop:hover {
+  outline: 2px solid;
+}
+.blind button {
+  background: #15151b;
+  color: white;
+  padding: 14px 22px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+.blind button[type="submit"] {
+  width: 100%;
+}
+.blind button:disabled {
+  opacity: 0.55;
+}
+.blind article {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.blind [role="alert"] {
+  color: #a41618;
+}
+@media (max-width: 720px) {
+  .blind form,
+  .pair {
+    grid-template-columns: 100%;
+  }
+  .blind {
+    padding-top: 18px;
+  }
+  .blind h1 {
+    margin: 12px 0;
+  }
+  .blindNav div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
