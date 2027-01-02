@@ -7,26 +7,28 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/jobs", label: "Job Ads" },
+    { href: "/", label: "Redact" },
+    { href: "/jobs", label: "Jobs" },
     { href: "/candidates", label: "Candidates" },
-    { href: "/my-company", label: "My Company" },
+    { href: "/my-company", label: "Company" },
   ];
 
   return (
-    <nav className="blindNav">
-      <Link href="/">BlindHire</Link>
-      <div>
-        {navLinks.map((n) => (
-          <Link
-            aria-current={pathname === n.href ? "page" : undefined}
-            href={n.href}
-            key={n.href}
-          >
-            {n.label}
-          </Link>
-        ))}
-      </div>
-    </nav>
+    <header>
+      <nav className="blindNav" aria-label="Main">
+        <Link href="/">BlindHire</Link>
+        <div>
+          {navLinks.map((n) => (
+            <Link
+              aria-current={pathname === n.href ? "page" : undefined}
+              href={n.href}
+              key={n.href}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </header>
   );
 }
