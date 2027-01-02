@@ -1,10 +1,17 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { CandidateStorage } from "./utils/candidateStorage";
 import Navbar from "./components/Navbar";
 
 import { JOBS } from "./types/job";
 import { extractTextFromDocx } from "./utils/docxExtract";
+
+const sampleCV =
+  "Alex Rivera\nalex.rivera@example.invalid · Brisbane, Australia\n\nProduct Manager · Orchard Lane Retail · 2022–2025\nLed a checkout team of six engineers and a designer. Interviewed 24 shoppers about payment friction and tested a shorter checkout. Increased completed orders by 18% over two quarters.\nBuilt a weekly SQL dashboard to track conversion, refunds and repeat orders.\n\nAssociate Product Manager · Creekside Goods · 2020–2022\nWorked with customer support to redesign order tracking. Reduced delivery enquiries by 12% in six months.\n\nSkills\nSQL, customer interviews, A/B testing, product analytics and roadmapping";
+function sampleFile() {
+  return new File([sampleCV], "Alex-Rivera-CV.txt", { type: "text/plain" });
+}
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
@@ -18,6 +25,12 @@ export default function Home() {
   const [show, setShow] = useState(false);
   const [selectedJobId, setSelectedJobId] = useState<string>("");
 
+  function loadSample() {
+    setFile(sampleFile());
+    setError(null);
+    if (!selectedJobId)
+      setSelectedJobId(JOBS.find((j) => j.title === "Product Manager")!.id);
+  }
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
@@ -99,15 +112,7 @@ export default function Home() {
       }
 
       // Store the candidate in localStorage
-      const existingCandidates = JSON.parse(
-        localStorage.getItem("blindhire_candidates") || "[]",
-      );
-      existingCandidates.push(data.candidate);
-      localStorage.setItem(
-        "blindhire_candidates",
-        JSON.stringify(existingCandidates),
-      );
-
+      CandidateStorage.save(data.candidate);
       setSuccess(data.candidate);
       setShow(false);
       setFile(null);
@@ -157,6 +162,11 @@ export default function Home() {
         ) : (
           <>
             <h1>Redact a CV</h1>
+            {!file && (
+              <button type="button" className="tryCV" onClick={loadSample}>
+                Use sample CV
+              </button>
+            )}
             <form onSubmit={handleSubmit}>
               <fieldset disabled={isLoading}>
                 <legend>01 / Position</legend>

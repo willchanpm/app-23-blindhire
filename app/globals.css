@@ -156,3 +156,74 @@
     justify-content: space-between;
   }
 }
+
+.blind .tryCV {
+  background: #ffde54;
+  color: #111;
+  margin: 0 0 24px;
+}
+.blind .opening {
+  margin: 32px 0;
+}
+.blind small,
+.blind dt {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font: bold 13px monospace;
+}
+.blind p {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.blind summary,
+.showDemo,
+.blind .jobLink,
+.blind dl div {
+  cursor: pointer;
+  padding: 14px 0;
+  border-bottom: 1px solid #ccc;
+  overflow-wrap: anywhere;
+}
+.blind details[open] summary,
+.blind summary:hover,
+.blind a:hover {
+  background: #fff2bc;
+}
+.blind ul {
+  list-style: disc;
+  padding: 16px 24px;
+}
+.blind a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 12px;
+}
+.blind .jobLink,
+.blind dl div,
+.showDemo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.showDemo {
+  justify-content: start;
+  font-weight: bold;
+}
+.blind dl {
+  margin: 24px 0;
+}
+.blind dl div {
+  cursor: default;
+  flex-wrap: wrap;
+}
+.blind article {
+  padding: 14px 0;
+}
+.blind section {
+  min-width: 0;
+}
+.blind .opening:target h2 {
+  background: #ffde54;
+}
